@@ -1,0 +1,108 @@
+{
+  "name": "@untapped/mobile-sync",
+  "version": "0.1.0",
+  "description": "Keeps a phone app, its website and the server in step, online or offline: Expo, Cloudflare D1 and Durable Objects, through TanStack Query.",
+  "keywords": [
+    "offline-first",
+    "sync",
+    "expo",
+    "react-native",
+    "cloudflare",
+    "d1",
+    "durable-objects",
+    "tanstack-query"
+  ],
+  "license": "MIT",
+  "author": "Untapped",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thisisuntapped/package-mobile-sync.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./worker": {
+      "types": "./dist/hub.d.ts",
+      "default": "./dist/hub.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./expo": {
+      "types": "./dist/expo.d.ts",
+      "default": "./dist/expo.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "default": "./dist/web.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./migrations/*": "./migrations/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "migrations",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
+    "prepublishOnly": "pnpm check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.23.0",
+  "peerDependencies": {
+    "@cloudflare/workers-types": ">=4",
+    "@tanstack/react-query": "^5.0.0",
+    "expo-sqlite": ">=55",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@cloudflare/workers-types": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "expo-sqlite": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@tanstack/react-query": "^5.108.9",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "expo-sqlite": "~58.0.20",
+    "prettier": "3.9.6",
+    "react": "19.2.8",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.10",
+    "wrangler": "^4.177.0"
+  }
+}

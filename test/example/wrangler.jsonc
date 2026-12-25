@@ -1,0 +1,8 @@
+// Only gives the tests an empty local D1. Nothing here is deployed.
+{
+  "name": "sync-example",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sync-example", "database_id": "sync-example" },
+  ],
+}

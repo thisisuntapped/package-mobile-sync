@@ -1,0 +1,6 @@
+# Dependencies allowed to run install scripts: they need a native binary.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+autoInstallPeers: false

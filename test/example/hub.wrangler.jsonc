@@ -1,0 +1,8 @@
+// Runs hub-worker.ts for the tests. Nothing here is deployed.
+{
+  "name": "sync-hub-example",
+  "main": "hub-worker.ts",
+  "compatibility_date": "2026-01-01",
+  "durable_objects": { "bindings": [{ "name": "SYNC_HUB", "class_name": "SyncHub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SyncHub"] }],
+}
