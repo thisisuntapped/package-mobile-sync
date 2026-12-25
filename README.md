@@ -1,4 +1,4 @@
-# @untapped/mobile-sync
+# @untapped-solutions/mobile-sync
 
 Keeps a phone app, its website and the server in step, online or offline. For small apps on Cloudflare.
 
@@ -33,14 +33,14 @@ history, search or paging.
 ## Setting it up
 
 ```sh
-pnpm add @untapped/mobile-sync                                                        # website and server
-pnpm exec expo install @untapped/mobile-sync @tanstack/react-query expo-sqlite expo-crypto   # phone app
+pnpm add @untapped-solutions/mobile-sync                                                        # website and server
+pnpm exec expo install @untapped-solutions/mobile-sync @tanstack/react-query expo-sqlite expo-crypto   # phone app
 ```
 
 ### 1. Define the data (shared)
 
 ```ts
-import { collection, defineSync, Refused } from '@untapped/mobile-sync';
+import { collection, defineSync, Refused } from '@untapped-solutions/mobile-sync';
 
 export type Gift = { id: string; listId: string; title: string; claimedBy?: string | null };
 
@@ -69,10 +69,10 @@ and the server get the same result.
 
 ### 2. Bind it to D1 (server)
 
-Copy the files in `@untapped/mobile-sync/migrations` into the project's own migrations, then:
+Copy the files in `@untapped-solutions/mobile-sync/migrations` into the project's own migrations, then:
 
 ```ts
-import { serveSync, tableWriter } from '@untapped/mobile-sync/server';
+import { serveSync, tableWriter } from '@untapped-solutions/mobile-sync/server';
 
 export const wishlistServer = serveSync(wishlistDefinition, {
   collections: {
@@ -100,7 +100,7 @@ Commands are checked against what the person can see. If a rule depends on somet
 `userId` must come from your sign-in, never from the request.
 
 ```ts
-import { signalUsers, ticketResponse } from '@untapped/mobile-sync/server';
+import { signalUsers, ticketResponse } from '@untapped-solutions/mobile-sync/server';
 
 // GET /api/sync/snapshot and POST /api/sync/commands
 const publish = (ids: string[]) => ctx.waitUntil(signalUsers(env.SYNC_HUB, ids));
@@ -115,8 +115,8 @@ Anything else that writes this data must call `signalUsers` too.
 ### 4. Add the signal (Worker)
 
 ```ts
-import { connectSync } from '@untapped/mobile-sync/worker';
-export { SyncHub } from '@untapped/mobile-sync/worker';
+import { connectSync } from '@untapped-solutions/mobile-sync/worker';
+export { SyncHub } from '@untapped-solutions/mobile-sync/worker';
 
 export default {
   fetch: (request, env, ctx) => connectSync(request, env.SYNC_HUB) ?? app.fetch(request, env, ctx),
@@ -135,8 +135,8 @@ seconds.
 ### 5. Use it on the phone
 
 ```tsx
-import { createSyncClient, useSyncStatus } from '@untapped/mobile-sync/client';
-import { openDb } from '@untapped/mobile-sync/expo';
+import { createSyncClient, useSyncStatus } from '@untapped-solutions/mobile-sync/client';
+import { openDb } from '@untapped-solutions/mobile-sync/expo';
 
 // Once, at sign-in. One database file for each person.
 const wishlist = createSyncClient(wishlistDefinition, {
@@ -167,7 +167,7 @@ unsent changes included. Leave these queries out of any saved Query cache with `
 ### 6. Use it on a website
 
 ```ts
-import { createWebClient } from '@untapped/mobile-sync/web';
+import { createWebClient } from '@untapped-solutions/mobile-sync/web';
 
 const wishlist = createWebClient(wishlistDefinition);
 const result = await wishlist.fetchRows();
@@ -189,13 +189,15 @@ const stop = wishlist.watch(() => void refresh());
   const own = path.resolve(__dirname, 'package.json');
   config.resolver.resolveRequest = (context, name, platform) =>
     context.resolveRequest(
-      name.startsWith('@untapped/mobile-sync') ? { ...context, originModulePath: own } : context,
+      name.startsWith('@untapped-solutions/mobile-sync')
+        ? { ...context, originModulePath: own }
+        : context,
       name,
       platform,
     );
   ```
 
-- **Testing:** `@untapped/mobile-sync/testing` has `phoneDb()`, a phone's database under Node, and `SyncEngine`, the phone's
+- **Testing:** `@untapped-solutions/mobile-sync/testing` has `phoneDb()`, a phone's database under Node, and `SyncEngine`, the phone's
   sync code without React.
 
 A complete two-person example is in [`test/example`](test/example).

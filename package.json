@@ -1,5 +1,5 @@
 {
-  "name": "@untapped/mobile-sync",
+  "name": "@untapped-solutions/mobile-sync",
   "version": "0.1.0",
   "description": "Keeps a phone app, its website and the server in step, online or offline: Expo, Cloudflare D1 and Durable Objects, through TanStack Query.",
   "keywords": [
